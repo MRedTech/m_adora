@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <script>
-    // M Adora QR compatibility: redirect only the legacy GitHub Pages form.
+    // M Adora QR compatibility: redirect legacy GitHub Pages and old Cloudflare path.
     (function () {
       var loc = window.location;
-      if (loc.hostname === "mredtech.github.io" &&
-          (loc.pathname === "/m_adora/" || loc.pathname === "/m_adora" || loc.pathname === "/m_adora/index.html")) {
-        loc.replace("https://mredtech.pages.dev/madora/" + loc.search + loc.hash);
+      var legacyGitHub = loc.hostname === "mredtech.github.io" &&
+          (loc.pathname === "/m_adora/" || loc.pathname === "/m_adora" || loc.pathname === "/m_adora/index.html");
+      var legacyPages = loc.hostname === "mredtech.pages.dev" &&
+          (loc.pathname === "/madora/" || loc.pathname === "/madora" || loc.pathname === "/madora/index.html");
+      if (legacyGitHub || legacyPages) {
+        loc.replace("https://mredtech.pages.dev/m_adora/" + loc.search + loc.hash);
       }
     })();
   </script>
